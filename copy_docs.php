@@ -29,6 +29,7 @@ foreach ($matches[1] as $i => $comment) {
     $changedComment = str_replace('@return B[]', '@return ArFluent<B>', $changedComment);
     $changedComment = str_replace('@return array<int, A>', '@return ArFluent<A>', $changedComment);
     $changedComment = str_replace('@return array<K, A>', '@return ArFluent<A>', $changedComment);
+    $changedComment = str_replace('@return array<(A is null ? never : A)>', '@return ArFluent<(A is null ? never : A)>', $changedComment);
     $changedComment = str_replace('
      * @template A', '', $changedComment);
     $changedComment = str_replace('

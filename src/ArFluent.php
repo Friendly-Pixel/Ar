@@ -70,6 +70,28 @@ class ArFluent implements IteratorAggregate, ArrayAccess, JsonSerializable, Coun
         return new static(Ar::filter($this->array, $callable));
     }
 
+    /**
+     * Remove all `null` values. Other falsy values like `0`, `''` and `false` are kept.
+     * Keys are preserved only when `array_is_list($array)` returns false;
+     * PHPStan understands that the result contains no `null`.
+     *
+     * ```php
+     * use FriendlyPixel\Ar\Ar;
+     *
+     * $result = Ar::filterNotNull([1, null, 0, null, 3]);
+     * $result = Ar::wrap([1, null, 0, null, 3])
+     *     ->filterNotNull()
+     *     ->unwrap();
+     * // Result: [1, 0, 3]
+     * ```
+     *
+     * @return ArFluent<(A is null ? never : A)>
+     */
+    public function filterNotNull(): self
+    {
+        return new static(Ar::filterNotNull($this->array));
+    }
+
 
     /**
      * Returns the first value of the array or `false` when it's empty.

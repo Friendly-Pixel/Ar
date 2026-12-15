@@ -97,6 +97,33 @@ final class ArTest extends TestCase
             ];
         }
 
+        // filterNotNull
+        $tests[] = [
+            'filterNotNull',
+            [1, null, 0, '', false, null, 3],
+            [1, 0, '', false, 3],
+        ];
+        $tests[] = [
+            'filterNotNull',
+            ['a' => 1, 'b' => null, 'c' => 0],
+            ['a' => 1, 'c' => 0],
+        ];
+        $tests[] = [
+            'filterNotNull',
+            [12 => null, 81 => 2],
+            [81 => 2],
+        ];
+        $tests[] = [
+            'filterNotNull',
+            [null, null],
+            [],
+        ];
+        $tests[] = [
+            'filterNotNull',
+            [],
+            [],
+        ];
+
 
         // flat
         $tests[] = [
